@@ -125,7 +125,7 @@ export default function HomePage() {
                     type="number"
                     id="seed"
                     className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus:border-transparent"
-                    value={null}
+                    value=""
                     min="0"
                     step="1"
                     disabled
