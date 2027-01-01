@@ -1,6 +1,3 @@
-import Image from "next/image";
-import { Loader } from "@heroicons/react/24/solid";
-
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background p-6 md:p-8">
