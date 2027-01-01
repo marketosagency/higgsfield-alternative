@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { Loader2 } from "lucide-react";
 
 interface Model {
   id: string;
@@ -150,7 +151,7 @@ export default function ImageStudio() {
     return (
       <div className="min-h-screen bg-background p-6 md:p-8 flex items-center justify-center">
         <div className="rounded-xl bg-card p-8 text-center">
-          <Loader className="h-16 w-16 mx-auto mb-4 animate-spin text-primary" />
+          <Loader2 className="h-16 w-16 mx-auto mb-4 animate-spin text-primary" />
           <p className="text-muted-foreground">Generating your image...</p>
         </div>
       </div>
