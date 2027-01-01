@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { Loader } from "@heroicons/react/24/solid";
+"use client";
+
 import { useState, useEffect, useRef } from "react";
 
 interface Model {
