@@ -1,4 +1,4 @@
-import { NextResponse } from "next/api-route";
+import { NextResponse } from "next/server";
 
 // Endpoint to list available AI models
 export async function GET() {
