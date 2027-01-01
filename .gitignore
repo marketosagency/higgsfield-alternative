@@ -1,0 +1,14 @@
+/target/
+**/target/
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+check_output.txt
+.DS_Store
+Thumbs.db
