@@ -42,6 +42,7 @@ export default function ImageStudio() {
     steps: 20,
     guidanceScale: 7.5,
     selectedModel: models[0]?.id || "",
+    seed: null as number | null,
   });
 
   const formRef = useRef<HTMLFormElement>(null);
@@ -188,7 +189,7 @@ export default function ImageStudio() {
                 <textarea
                   value={form.prompt}
                   onChange={(e) =>
-                    setForm(({ prompt }) => ({ ...prompt, [e.target.name]: e.target.value }))
+                    setForm((prev) => ({ ...prev, prompt: e.target.value }))
                   }
                   className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus:border-transparent resize-none min-h-[120px]"
                   placeholder="A cinematic shot of a futuristic city at night"
@@ -205,10 +206,7 @@ export default function ImageStudio() {
                   <textarea
                     value={form.negativePrompt}
                     onChange={(e) =>
-                      setForm(({ negativePrompt }) => ({
-                        ...negativePrompt,
-                        [e.target.name]: e.target.value,
-                      }))
+                      setForm((prev) => ({ ...prev, negativePrompt: e.target.value }))
                     }
                     className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus:border-transparent resize-none min-h-[80px]"
                     placeholder="blurry, low quality"
@@ -223,10 +221,7 @@ export default function ImageStudio() {
                   <select
                     value={form.selectedModel}
                     onChange={(e) =>
-                      setForm(({ selectedModel }) => ({
-                        ...selectedModel,
-                        [e.target.name]: e.target.value,
-                      }))
+                      setForm((prev) => ({ ...prev, selectedModel: e.target.value }))
                     }
                     className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus:border-transparent"
                   >
@@ -249,7 +244,7 @@ export default function ImageStudio() {
                     type="number"
                     value={form.width}
                     onChange={(e) =>
-                      setForm(({ width }) => ({ ...width, [e.target.name]: Number(e.target.value) }))
+                      setForm((prev) => ({ ...prev, width: Number(e.target.value) }))
                     }
                     className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus-border-transparent"
                     min="256"
@@ -266,7 +261,7 @@ export default function ImageStudio() {
                     type="number"
                     value={form.height}
                     onChange={(e) =>
-                      setForm(({ height }) => ({ ...height, [e.target.name]: Number(e.target.value) }))
+                      setForm((prev) => ({ ...prev, height: Number(e.target.value) }))
                     }
                     className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus-border-transparent"
                     min="256"
@@ -283,7 +278,7 @@ export default function ImageStudio() {
                     type="number"
                     value={form.steps}
                     onChange={(e) =>
-                      setForm(({ steps }) => ({ ...steps, [e.target.name]: Number(e.target.value) }))
+                      setForm((prev) => ({ ...prev, steps: Number(e.target.value) }))
                     }
                     className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus-border-transparent"
                     min="1"
@@ -303,10 +298,7 @@ export default function ImageStudio() {
                     type="number"
                     value={form.guidanceScale}
                     onChange={(e) =>
-                      setForm(({ guidanceScale }) => ({
-                        ...guidanceScale,
-                        [e.target.name]: Number(e.target.value),
-                      }))
+                      setForm((prev) => ({ ...prev, guidanceScale: Number(e.target.value) }))
                     }
                     className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus-border-transparent"
                     min="1"
@@ -323,10 +315,7 @@ export default function ImageStudio() {
                     type="number"
                     value={form.seed ?? ""}
                     onChange={(e) =>
-                      setForm(({ seed }) => ({
-                        ...seed,
-                        [e.target.name]: seed === "" ? null : Number(e.target.value),
-                      }))
+                      setForm((prev) => ({ ...prev, seed: e.target.value === "" ? null : Number(e.target.value) }))
                     }
                     className="w-full rounded-xl border p-3 focus:ring-2 focus:ring-accent focus-border-transparent"
                     min="0"
