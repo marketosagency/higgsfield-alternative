@@ -1,0 +1,21 @@
+[package]
+name = "higgsfield-alternative"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+tokio = { version = "1.38", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+reqwest = { version = "0.12", features = ["json"] }
+base64 = "0.21"
+serde_json = "1.0"
+sha2 = "0.10"
+rustc-hex = "2"
+axum = { version = "0.7", features = ["ws", "macros"] }
+tower-http = { version = "0.5", features = ["cors"] }
+
+[dev-dependencies]
+tokio-test = "0.2"
